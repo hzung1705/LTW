@@ -60,20 +60,22 @@ if errorlevel 1 (
 )
 
 rem Start MySQL when it is not running. XAMPP's default account is root with no password.
+rem Labels are kept outside parenthesized blocks because goto breaks those blocks.
 call :is_port_open 3306
-if errorlevel 1 (
-    if defined XAMPP_DIR if exist "%XAMPP_DIR%\mysql_start.bat" (
-        echo Dang khoi dong MySQL...
-        start "XAMPP MySQL" /B cmd /c call "%XAMPP_DIR%\mysql_start.bat"
-        set /a WAIT_COUNT=0
-        :wait_mysql
-        timeout /t 1 /nobreak >nul
-        call :is_port_open 3306
-        if not errorlevel 1 goto mysql_ready
-        set /a WAIT_COUNT+=1
-        if !WAIT_COUNT! LSS 15 goto wait_mysql
-    )
-)
+if not errorlevel 1 goto mysql_ready
+if not defined XAMPP_DIR goto mysql_ready
+if not exist "%XAMPP_DIR%\mysql_start.bat" goto mysql_ready
+echo Dang khoi dong MySQL...
+rem mysql_start.bat uses relative paths, so run it from the XAMPP folder.
+start "XAMPP MySQL" /D "%XAMPP_DIR%" /MIN cmd /c mysql_start.bat
+set /a WAIT_COUNT=0
+
+:wait_mysql
+timeout /t 1 /nobreak >nul
+call :is_port_open 3306
+if not errorlevel 1 goto mysql_ready
+set /a WAIT_COUNT+=1
+if %WAIT_COUNT% LSS 15 goto wait_mysql
 
 :mysql_ready
 call :is_port_open 3306
