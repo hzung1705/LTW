@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 533" width="800" height="533">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="50%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+  </defs>
+  
+  <rect width="800" height="533" fill="url(#bg)"/>
+  
+  <g transform="translate(400, 210)" text-anchor="middle">
+    <!-- Icon Building / Room -->
+    <rect x="-60" y="-80" width="120" height="110" rx="8" fill="none" stroke="url(#accent)" stroke-width="4"/>
+    <polygon points="-75,-80 0,-130 75,-80" fill="none" stroke="url(#accent)" stroke-width="4"/>
+    
+    <!-- Windows -->
+    <rect x="-42" y="-60" width="28" height="28" rx="4" fill="#3b82f6" opacity="0.6"/>
+    <rect x="14" y="-60" width="28" height="28" rx="4" fill="#3b82f6" opacity="0.6"/>
+    <rect x="-42" y="-18" width="28" height="28" rx="4" fill="#3b82f6" opacity="0.6"/>
+    <rect x="14" y="-18" width="28" height="28" rx="4" fill="#3b82f6" opacity="0.6"/>
+    
+    <!-- Door -->
+    <rect x="-16" y="2" width="32" height="28" rx="2" fill="#06b6d4" opacity="0.8"/>
+    
+    <!-- Text -->
+    <text y="75" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="24" font-weight="700" fill="#f8fafc" letter-spacing="1">
+      DUNG HOUSE CCMN
+    </text>
+    <text y="105" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="14" font-weight="500" fill="#94a3b8">
+      HỆ THỐNG CĂN HỘ MINI CAO CẤP
+    </text>
+  </g>
+</svg>
